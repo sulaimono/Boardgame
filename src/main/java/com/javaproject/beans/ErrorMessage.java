@@ -1,12 +1,16 @@
 package com.javaproject.beans;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-
-@Data
-@AllArgsConstructor
 public class ErrorMessage {
-    private final String STATUS = "error";
-
     private String message;
+
+    // Add this custom constructor manually:
+    public ErrorMessage(String message) {
+        this.message = message;
+    }
+
+    // Keep an empty default constructor just in case:
+    public ErrorMessage() {}
+
+    public String getMessage() { return this.message; }
+    public void setMessage(String message) { this.message = message; }
 }
